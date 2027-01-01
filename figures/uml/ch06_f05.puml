@@ -1,0 +1,14 @@
+@startuml
+!include style.iuml
+[*] --> Active : registration confirmed\n[total within 30 ECTS]
+[*] --> PendingApproval : registration confirmed\n[overload requested]
+PendingApproval --> Active : overload approved
+PendingApproval --> Rejected : overload refused
+Active --> Withdrawn : withdraw\n[registration period open]
+Active --> Passed : final grade recorded\n[grade 6 or higher]
+Active --> NotPassed : academic year ends\n[no passing grade]
+Rejected --> [*]
+Withdrawn --> [*]
+Passed --> [*]
+NotPassed --> [*]
+@enduml

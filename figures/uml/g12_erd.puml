@@ -1,0 +1,26 @@
+@startuml
+!include style.iuml
+skinparam linetype ortho
+entity "student" as s {
+  * person_id : bigint <<PK>>
+  --
+  * index_number : varchar(12) <<unique>>
+  first_name : varchar(60)
+}
+entity "course_offering" as o {
+  * offering_id : bigint <<PK>>
+  --
+  * course_id : bigint <<FK>>
+  capacity : int
+}
+entity "enrollment" as e {
+  * enrollment_id : bigint <<PK>>
+  --
+  * student_id : bigint <<FK>>
+  * offering_id : bigint <<FK>>
+  status : varchar(10)
+  final_grade : smallint
+}
+s ||--o{ e
+o ||--o{ e
+@enduml

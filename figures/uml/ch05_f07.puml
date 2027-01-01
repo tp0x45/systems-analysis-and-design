@@ -1,0 +1,95 @@
+@startuml
+!include style.iuml
+skinparam nodesep 34
+skinparam defaultFontSize 16
+skinparam ArrowFontSize 14
+skinparam classAttributeFontSize 15
+skinparam padding 3
+skinparam ranksep 52
+abstract class Person {
+  firstName : String
+  lastName : String
+  email : String
+}
+class Student {
+  indexNumber : String
+  enrollmentYear : Integer
+  status : StudentStatus
+}
+class Lecturer {
+  academicTitle : String
+  office : String
+}
+class Faculty {
+  name : String
+  code : String
+}
+class StudyProgram {
+  name : String
+  level : StudyLevel
+  totalEcts : Integer
+}
+class Course {
+  code : String
+  title : String
+  ects : Integer
+  kind : CourseKind
+}
+class CourseOffering {
+  academicYear : String
+  semester : Semester
+  capacity : Integer
+}
+class Enrollment {
+  enrolledOn : Date
+  status : EnrollmentStatus
+  finalGrade : Integer [0..1]
+}
+class ClassSession {
+  date : Date
+  kind : SessionKind
+  room : String
+}
+class AttendanceRecord {
+  checkedInAt : Time
+}
+class ExamTerm {
+  date : Date
+  room : String
+  kind : ExamKind
+}
+class ExamRegistration {
+  registeredOn : Date
+  status : RegistrationStatus
+  points : Decimal [0..1]
+}
+class Invoice {
+  number : String
+  amount : Money
+  dueDate : Date
+  status : InvoiceStatus
+}
+class Payment {
+  paidOn : Date
+  amount : Money
+  bankReference : String
+}
+Person <|-- Student
+Person <|-- Lecturer
+Faculty "1" *-- "1..*" StudyProgram
+StudyProgram "1..*" o-- "1..*" Course
+Student "0..*" -left- "1" StudyProgram : is enrolled in >
+Course "1" -- "0..*" CourseOffering : is offered as >
+Course "0..*" -- "0..*" Course : is prerequisite for >
+Lecturer "1..*" --- "0..*" CourseOffering : teaches >
+Student "0..*" -- "0..*" CourseOffering
+(Student, CourseOffering) .. Enrollment
+CourseOffering "1" -- "0..*" ClassSession : meets in >
+ClassSession "1" -down- "0..*" AttendanceRecord : is recorded in >
+Student "1" --- "0..*" AttendanceRecord
+CourseOffering "1" -- "0..*" ExamTerm : is examined in >
+Student "0..*" -- "0..*" ExamTerm
+(Student, ExamTerm) .. ExamRegistration
+Student "1" -right- "0..*" Invoice : is billed by >
+Invoice "1" -- "0..*" Payment : is settled by >
+@enduml

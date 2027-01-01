@@ -1,0 +1,12 @@
+@startuml
+!include style.iuml
+[*] --> Issued : invoice created
+Issued --> Paid : payment matched\n[full amount]
+Issued --> Overdue : due date passes\n[not paid]
+Overdue --> Paid : payment matched\n[full amount]
+Issued --> Cancelled : cancelled by\nfinance office
+Overdue --> Cancelled : cancelled by\nfinance office
+Overdue --> Overdue : 7 days pass\n/ send reminder
+Paid --> [*]
+Cancelled --> [*]
+@enduml

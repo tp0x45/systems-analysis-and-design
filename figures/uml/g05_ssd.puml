@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+hide footbox
+actor "Student" as st
+participant ":eIndeks" as sys
+st -> sys : startRegistration()
+sys --> st : availableOfferings
+loop for each chosen course
+  st -> sys : chooseOffering(offeringId)
+  alt places available
+    sys --> st : totalEcts
+  else offering is full
+    sys --> st : waitingListOffer
+  end
+end
+st -> sys : confirmRegistration()
+sys --> st : confirmation
+@enduml

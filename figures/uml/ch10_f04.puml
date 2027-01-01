@@ -1,0 +1,126 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 22
+skinparam ranksep 40
+skinparam defaultFontSize 14
+skinparam entityAttributeFontSize 13
+hide empty members
+entity person {
+  * person_id <<PK>>
+  --
+  * email <<unique>>
+}
+entity student {
+  * person_id <<PK, FK>>
+  --
+  * index_number <<unique>>
+  * program_id <<FK>>
+}
+entity lecturer {
+  * person_id <<PK, FK>>
+}
+entity faculty {
+  * faculty_id <<PK>>
+}
+entity study_program {
+  * program_id <<PK>>
+  --
+  * faculty_id <<FK>>
+}
+entity program_course {
+  * program_id <<PK, FK>>
+  * course_id <<PK, FK>>
+}
+entity course {
+  * course_id <<PK>>
+  --
+  * code <<unique>>
+}
+entity course_prerequisite {
+  * course_id <<PK, FK>>
+  * required_course_id <<PK, FK>>
+}
+entity course_offering {
+  * offering_id <<PK>>
+  --
+  * course_id <<FK>>
+  * capacity
+}
+entity offering_lecturer {
+  * offering_id <<PK, FK>>
+  * lecturer_id <<PK, FK>>
+}
+entity registration_period {
+  * period_id <<PK>>
+}
+entity enrollment {
+  * enrollment_id <<PK>>
+  --
+  * student_id <<FK>>
+  * offering_id <<FK>>
+  * period_id <<FK>>
+  * status
+}
+entity waiting_list_entry {
+  * entry_id <<PK>>
+  --
+  * student_id <<FK>>
+  * offering_id <<FK>>
+}
+entity class_session {
+  * session_id <<PK>>
+  --
+  * offering_id <<FK>>
+}
+entity attendance_record {
+  * session_id <<PK, FK>>
+  * student_id <<PK, FK>>
+}
+entity exam_term {
+  * exam_term_id <<PK>>
+  --
+  * offering_id <<FK>>
+}
+entity exam_registration {
+  * exam_registration_id <<PK>>
+  --
+  * student_id <<FK>>
+  * exam_term_id <<FK>>
+  * status
+}
+entity invoice {
+  * invoice_id <<PK>>
+  --
+  * student_id <<FK>>
+  * status
+}
+entity payment {
+  * payment_id <<PK>>
+  --
+  * invoice_id <<FK>>
+}
+person ||--o| student
+person ||--o| lecturer
+faculty ||--|{ study_program
+study_program ||--o{ student
+study_program ||--|{ program_course
+course ||--o{ program_course
+course ||--o{ course_prerequisite
+course ||--o{ course_offering
+course_offering ||--|{ offering_lecturer
+lecturer ||--o{ offering_lecturer
+student ||--o{ enrollment
+course_offering ||--o{ enrollment
+registration_period ||--o{ enrollment
+student ||--o{ waiting_list_entry
+course_offering ||--o{ waiting_list_entry
+course_offering ||--o{ class_session
+class_session ||--o{ attendance_record
+student ||--o{ attendance_record
+course_offering ||--o{ exam_term
+exam_term ||--o{ exam_registration
+student ||--o{ exam_registration
+student ||--o{ invoice
+invoice ||--o{ payment
+@enduml

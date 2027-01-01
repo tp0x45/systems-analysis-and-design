@@ -1,0 +1,35 @@
+@startuml
+!include style.iuml
+left to right direction
+entity "student" as s {
+  * person_id : bigint <<PK>>
+  --
+  * index_number : varchar(10) <<unique>>
+  * enrollment_year : int
+}
+entity "enrollment" as e {
+  * enrollment_id : bigint <<PK>>
+  --
+  * student_id : bigint <<FK>>
+  * offering_id : bigint <<FK>>
+  * enrolled_on : date
+  * status : varchar(20)
+  final_grade : int
+}
+s ||--o{ e
+note bottom of s
+  <b>Entity</b> = table. Above the line:
+  the <b>primary key</b>. An asterisk
+  marks a column that must have a value
+end note
+note bottom of e
+  <b>Foreign key</b>: a column whose value
+  is the primary key of a row
+  in another table
+end note
+note top of e
+  <b>Crow's foot</b>: one student, zero
+  or many enrolments; each enrolment
+  has exactly one student
+end note
+@enduml

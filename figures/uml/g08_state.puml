@@ -1,0 +1,11 @@
+@startuml
+!include style.iuml
+[*] --> Registered : register [no overdue invoice]
+Registered --> Cancelled : cancel [more than 2 days before]
+Registered --> Graded : points recorded
+Graded --> Published : results published / notify student
+Published --> Final : after 5 days [no objection]
+Published --> Graded : objection accepted
+Cancelled --> [*]
+Final --> [*]
+@enduml

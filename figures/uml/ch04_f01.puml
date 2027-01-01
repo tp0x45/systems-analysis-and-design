@@ -1,0 +1,31 @@
+@startuml
+!include style.iuml
+left to right direction
+actor "Student" as st
+actor "Bank" as bank <<system>>
+rectangle "eIndeks" {
+  usecase "Register for courses" as uc1
+  usecase "Pay tuition instalment" as uc2
+}
+st -- uc1
+st -- uc2
+uc2 -- bank
+note top of st
+  <b>Actor</b>: a role outside the system
+  that interacts with it;
+  a person or another system
+end note
+note bottom of uc1
+  <b>Use case</b>: a goal an actor reaches
+  with the system, named verb + object
+end note
+note top of uc2
+  <b>System boundary</b>: use cases are inside,
+  actors outside
+end note
+note bottom of bank
+  <b>Association</b>: this actor takes part
+  in this use case; a secondary
+  actor is drawn on the right
+end note
+@enduml

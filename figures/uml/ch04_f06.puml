@@ -1,0 +1,41 @@
+@startuml
+!include style.iuml
+left to right direction
+actor "Student" as st
+actor "System" as sy
+actor "Database" as db
+rectangle "eIndeks" {
+  usecase "Login" as a
+  usecase "Enter index number" as b
+  usecase "Click the Save button" as c
+  usecase "Course registration" as d
+  usecase "Manage exams" as e
+}
+st -- a
+a --> b
+b --> c
+st -- d
+sy -- d
+d -- db
+st -- e
+note bottom of sy
+  <b>1</b> the system is not
+  an actor of itself
+end note
+note bottom of db
+  <b>2</b> a part of the solution,
+  not an actor
+end note
+note top of b
+  <b>3</b> a step, not a goal;
+  <b>4</b> arrows that show order
+  do not belong here
+end note
+note bottom of c
+  <b>5</b> user-interface detail
+end note
+note top of e
+  <b>6</b> a heading, not a goal: whose
+  goal, and when is it reached?
+end note
+@enduml

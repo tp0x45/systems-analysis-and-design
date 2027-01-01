@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions and ideas / Pitanja i ideje
+    url: https://github.com/tp0x45/systems-analysis-and-design/discussions
+    about: Ask about the material, suggest a topic or an example. / Pitajte o gradivu, predložite temu ili primjer.

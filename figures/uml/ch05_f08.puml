@@ -1,0 +1,31 @@
+@startuml
+!include style.iuml
+object "<u>ana : Student</u>" as ana {
+  indexNumber = "24/017"
+  enrollmentYear = 2024
+}
+object "<u>ist : StudyProgram</u>" as ist {
+  name = "Information Systems and Technologies"
+}
+object "<u>adis26 : CourseOffering</u>" as adis {
+  academicYear = "2026/27"
+  semester = summer
+}
+object "<u>db26 : CourseOffering</u>" as db {
+  academicYear = "2026/27"
+  semester = summer
+}
+object "<u>e1 : Enrollment</u>" as e1 {
+  enrolledOn = 2027-02-08
+  status = active
+}
+object "<u>e2 : Enrollment</u>" as e2 {
+  enrolledOn = 2027-02-08
+  status = active
+}
+ana -- ist
+ana -- adis
+ana -- db
+(ana, adis) .. e1
+(ana, db) .. e2
+@enduml

@@ -1,0 +1,31 @@
+@startuml
+!include style.iuml
+hide footbox
+participant ":RegistrationPage" as p <<boundary>>
+participant ":Registration\nController" as c <<controller>>
+participant "period :\nRegistrationPeriod" as rp <<entity>>
+participant "student :\nStudent" as s <<entity>>
+participant "offering :\nCourseOffering" as o <<entity>>
+participant ":Enrollment\nRepository" as r <<data access>>
+participant ":Notifier" as n <<boundary>>
+p -> c : confirmRegistration()
+activate c
+c -> rp : isOpen(today)
+rp --> c : true
+c -> s : totalEcts(semester)
+s --> c : registeredEcts
+alt registeredEcts + chosenEcts <= 30
+  loop for each offering in chosen
+    c -> o : reservePlace()
+    o --> c : reserved
+    create participant "e : Enrollment" as e <<entity>>
+    c -> e : create(student, offering, ACTIVE)
+    c -> r : save(e)
+  end
+  c -> n : sendConfirmation(student, enrollments)
+  c --> p : confirmation
+else above the limit
+  c --> p : overLimit(total)
+end
+deactivate c
+@enduml

@@ -1,0 +1,64 @@
+@startuml
+!include style.iuml
+skinparam nodesep 30
+skinparam defaultFontSize 14
+skinparam classAttributeFontSize 13
+skinparam ranksep 44
+class RegistrationController <<controller>> {
+  - student : Student
+  - period : RegistrationPeriod
+  - chosen : List<CourseOffering>
+  --
+  + startRegistration(studentId : String) : List<CourseOffering>
+  + chooseOffering(offeringId : long) : RegistrationSummary
+  + joinWaitingList(offeringId : long) : int
+  + confirmRegistration() : Confirmation
+}
+class Student <<entity>> {
+  - indexNumber : String
+  - enrollments : List<Enrollment>
+  --
+  + mayTake(o : CourseOffering) : boolean
+  + hasPassed(courses : List<Course>) : boolean
+  + totalEcts(s : Semester) : int
+}
+class CourseOffering <<entity>> {
+  - capacity : int
+  - enrolledCount : int
+  --
+  + getCourse() : Course
+  + hasFreePlaces() : boolean
+  + reservePlace() : boolean
+  + getEcts() : int
+}
+class Enrollment <<entity>> {
+  - enrolledOn : LocalDate
+  - status : EnrollmentStatus
+  --
+  + Enrollment(s : Student, o : CourseOffering, st : EnrollmentStatus)
+  + isActive() : boolean
+}
+class RegistrationPeriod <<entity>> {
+  + isOpen(on : LocalDate) : boolean
+}
+interface OfferingRepository <<data access>> {
+  + findById(id : long) : CourseOffering
+  + findOfferedTo(s : Student) : List<CourseOffering>
+}
+interface EnrollmentRepository <<data access>> {
+  + save(e : Enrollment) : void
+}
+interface Notifier <<boundary>> {
+  + sendConfirmation(s : Student, es : List<Enrollment>) : void
+}
+RegistrationController -down-> "1" Student
+RegistrationController -left-> "1" RegistrationPeriod
+RegistrationController .right.> OfferingRepository
+RegistrationController .right.> EnrollmentRepository
+RegistrationController .right.> Notifier
+OfferingRepository -[hidden]down- EnrollmentRepository
+EnrollmentRepository -[hidden]down- Notifier
+RegistrationController ..> Enrollment : <<create>>
+Student "1" -right-> "0..*" Enrollment
+Enrollment "0..*" -down-> "1" CourseOffering
+@enduml

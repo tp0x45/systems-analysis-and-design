@@ -1,0 +1,22 @@
+@startuml
+!include style.iuml
+left to right direction
+actor "Student" as st
+actor "Lecturer" as le
+actor "Student office\nclerk" as so
+actor "Finance clerk" as fi
+actor "Vice-dean" as vd
+rectangle "<b>eIndeks</b>\nstudent information system" as sys #E6F2E8
+rectangle "Bank" as bank <<external system>>
+rectangle "LMS" as lms <<external system>>
+rectangle "National education\nregistry" as reg <<external system>>
+st --> sys : registrations,\npayments
+le --> sys : exam terms,\ngrades
+so --> sys : enrolments,\ncertificates
+fi --> sys : invoices
+vd --> sys : approvals,\nreports
+sys --> bank : payment requests
+bank --> sys : confirmations
+sys --> lms : courses, enrolments
+sys --> reg : enrolment and\ngraduation data
+@enduml

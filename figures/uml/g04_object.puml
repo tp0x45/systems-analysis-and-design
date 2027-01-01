@@ -1,0 +1,20 @@
+@startuml
+!include style.iuml
+object "ana : Student" as ana {
+  indexNumber = "12/2025"
+}
+object ": Enrollment" as e {
+  status = ACTIVE
+}
+object "isad : CourseOffering" as off {
+  academicYear = "2026/2027"
+  capacity = 60
+}
+object "is204 : Course" as c {
+  code = "IS204"
+  ects = 6
+}
+ana -- e
+e -- off
+off -- c
+@enduml

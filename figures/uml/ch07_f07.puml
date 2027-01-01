@@ -1,0 +1,60 @@
+@startuml
+!include style.iuml
+skinparam nodesep 40
+skinparam ranksep 45
+class RegistrationController <<controller>> {
+  - student : Student
+  - chosen : List<CourseOffering>
+  --
+  + startRegistration(studentId : String) : List<CourseOffering>
+  + chooseOffering(offeringId : long) : RegistrationSummary
+  + joinWaitingList(offeringId : long) : int
+  + confirmRegistration() : Confirmation
+}
+class Student <<entity>> {
+  - indexNumber : String
+  - enrollments : List<Enrollment>
+  --
+  + hasPassed(course : Course) : boolean
+  + mayTake(offering : CourseOffering) : boolean
+  + totalEcts(semester : Semester) : int
+}
+class CourseOffering <<entity>> {
+  - academicYear : String
+  - semester : Semester
+  - capacity : int
+  - enrolledCount : int
+  --
+  + hasFreePlaces() : boolean
+  + reservePlace() : void
+  + getEcts() : int
+}
+class Course <<entity>> {
+  - code : String
+  - title : String
+  - ects : int
+  - prerequisites : List<Course>
+  --
+  + getPrerequisites() : List<Course>
+}
+class Enrollment <<entity>> {
+  - enrolledOn : LocalDate
+  - status : EnrollmentStatus
+  --
+  + Enrollment(s : Student, o : CourseOffering, status : EnrollmentStatus)
+  + isActive() : boolean
+}
+class RegistrationPeriod <<entity>> {
+  - opensOn : LocalDate
+  - closesOn : LocalDate
+  --
+  + isOpen(on : LocalDate) : boolean
+}
+RegistrationController --> "1" Student
+RegistrationController --> "1" RegistrationPeriod
+RegistrationController ..> Enrollment : <<create>>
+Student "1" --> "0..*" Enrollment
+Enrollment "0..*" --> "1" CourseOffering
+CourseOffering "0..*" --> "1" Course
+Course "0..*" --> "0..*" Course : prerequisites
+@enduml

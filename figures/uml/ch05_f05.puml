@@ -1,0 +1,24 @@
+@startuml
+!include style.iuml
+abstract class Person {
+  firstName : String
+  lastName : String
+  email : String
+}
+class Student {
+  indexNumber : String
+  enrollmentYear : Integer
+  status : StudentStatus
+}
+class Lecturer {
+  academicTitle : String
+  office : String
+}
+Person <|-- Student
+Person <|-- Lecturer
+note right of Person
+  <b>Abstract</b> class (name in italics):
+  no object is "just a person";
+  every one is a student or a lecturer
+end note
+@enduml

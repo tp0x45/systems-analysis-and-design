@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+node "Phone" as phone <<device>> {
+  artifact "eIndeks app"
+}
+node "Load balancer" as lb
+node "Application server 1" as a1 {
+  artifact "eindeks.jar" as j1
+}
+node "Application server 2" as a2 {
+  artifact "eindeks.jar" as j2
+}
+node "Database server" as dbs {
+  database "PostgreSQL"
+}
+phone -- lb : HTTPS
+lb -- a1
+lb -- a2
+a1 -- dbs : encrypted
+a2 -- dbs : encrypted
+@enduml

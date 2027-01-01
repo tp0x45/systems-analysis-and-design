@@ -1,0 +1,9 @@
+@startuml
+!include style.iuml
+class Course {
+  code : String
+  title : String
+  ects : Integer
+}
+Course "0..*  requiredCourse" -- "0..*  dependentCourse" Course : is prerequisite for >
+@enduml

@@ -1,0 +1,26 @@
+@startuml
+!include style.iuml
+|Student|
+start
+:Fill in the online enrolment form;
+:Upload the documents;
+|eIndeks|
+repeat
+  :Validate the form;
+  backward :Show what is missing;
+repeat while (complete?) is (no) not (yes)
+fork
+  :Create the invoice;
+fork again
+  :Add the case to the office work list;
+end fork
+|Student|
+:Pay online;
+|eIndeks|
+:Match the bank confirmation to the invoice;
+|Student office|
+:Review the uploaded documents;
+|eIndeks|
+:Confirm the enrolment and notify the student;
+stop
+@enduml

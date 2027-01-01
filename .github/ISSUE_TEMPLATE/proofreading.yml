@@ -1,0 +1,35 @@
+name: Proofreading / Lektura
+description: A clumsy sentence, a wrong word or a term people say differently / Nespretna rečenica, pogrešna riječ ili izraz koji se kaže drugačije
+labels: ["proofreading"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you! One report can hold several sentences from the same chapter. / Hvala! U jednoj prijavi može biti više rečenica iz istog poglavlja.
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition / Izdanje
+      options:
+        - English (Analysis and Design of Information Systems)
+        - crnogorsko (Analiza i projektovanje informacionih sistema)
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Chapter and section / Poglavlje i odjeljak
+      description: For example 4.10 / Npr. 4.10
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: The sentence as it is in the book / Rečenica kako stoji u knjizi
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: How you would say it / Kako biste je vi rekli
+    validations:
+      required: true

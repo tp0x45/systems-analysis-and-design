@@ -1,0 +1,37 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 12
+actor "Applicant" as ap
+actor "Student" as st
+actor "Student office\nclerk" as so
+actor "Finance clerk" as fi
+actor "Vice-dean" as vd
+actor "Bank" as bank <<system>>
+actor "LMS" as lms <<system>>
+actor "National\nregistry" as reg <<system>>
+rectangle "eIndeks: admissions, finance and administration" {
+  usecase "UC-01 Apply for admission" as u1
+  usecase "UC-02 Enrol in a study year" as u2
+  usecase "UC-15 Pay a tuition instalment" as u15
+  usecase "UC-16 Issue invoices" as u16
+  usecase "UC-21 Send a payment reminder" as u21
+  usecase "UC-22 Maintain the course catalogue" as u22
+  usecase "UC-23 Define course offerings" as u23
+  usecase "UC-17 Produce pass-rate report" as u17
+  usecase "UC-18 Synchronize with the LMS" as u18
+  usecase "UC-24 Export data to the registry" as u24
+}
+ap -- u1
+st -- u2
+st -- u15
+u2 -- so
+u16 -- fi
+u21 -- fi
+u22 -- vd
+u23 -- vd
+u17 -- vd
+u15 -- bank
+u18 -- lms
+u24 -- reg
+@enduml

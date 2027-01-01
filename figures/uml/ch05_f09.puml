@@ -1,0 +1,39 @@
+@startuml
+!include style.iuml
+package "UML domain class diagram" as P1 {
+  class "Student" as S1 {
+    indexNumber : String
+  }
+  class "Enrollment" as E1 {
+    enrolledOn : Date
+    status : EnrollmentStatus
+  }
+  class "CourseOffering" as C1 {
+    academicYear : String
+    semester : Semester
+  }
+  S1 "1" -right- "0..*" E1
+  E1 "0..*" -right- "1" C1
+}
+package "Entity-relationship diagram (crow's foot)" as P2 {
+  entity "Student" as S2 {
+    * index_number
+  }
+  entity "Enrollment" as E2 {
+    * index_number <<FK>>
+    * offering_id <<FK>>
+    --
+    enrolled_on
+    status
+  }
+  entity "CourseOffering" as C2 {
+    * offering_id
+    --
+    academic_year
+    semester
+  }
+  S2 ||-right-o{ E2
+  E2 }o-right-|| C2
+}
+E1 -[hidden]down- E2
+@enduml

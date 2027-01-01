@@ -1,0 +1,20 @@
+@startuml
+!include style.iuml
+skinparam defaultFontSize 12
+concise "Registration period" as RP
+concise "Web Programming offering" as WP
+robust "eIndeks load" as L
+@0
+RP is Closed
+WP is "Places free"
+L is Low
+@8
+RP is Open
+L is High
+@9
+WP is Full
+@12
+L is Low
+@18
+RP is Closed
+@enduml

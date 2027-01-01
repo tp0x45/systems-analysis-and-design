@@ -1,0 +1,31 @@
+@startuml
+!include style.iuml
+class Student {
+  indexNumber : String
+}
+class CourseOffering {
+  academicYear : String
+  semester : Semester
+  capacity : Integer
+}
+class WaitingListEntry #FFF6EC {
+  joinedAt : DateTime
+  position : Integer
+}
+class RegistrationPeriod #FFF6EC {
+  academicYear : String
+  semester : Semester
+  opensOn : Date
+  closesOn : Date
+  lateUntil : Date
+}
+class Enrollment {
+  enrolledOn : Date
+  status : EnrollmentStatus
+}
+Student "1" -- "0..*" WaitingListEntry
+WaitingListEntry "0..*" -- "1" CourseOffering : waits for >
+Student "0..*" -right- "0..*" CourseOffering
+(Student, CourseOffering) .. Enrollment
+RegistrationPeriod "1" -- "0..*" Enrollment : is made in <
+@enduml

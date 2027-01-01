@@ -1,0 +1,62 @@
+@startuml
+!include style.iuml
+package "A. One table for the whole hierarchy" as A {
+  entity "person" as a1 {
+    * person_id <<PK>>
+    --
+    * person_type
+    * first_name
+    * last_name
+    * email
+    index_number
+    enrollment_year
+    academic_title
+    office
+  }
+}
+package "B. One table per class" as B {
+  entity "person" as b1 {
+    * person_id <<PK>>
+    --
+    * first_name
+    * last_name
+    * email
+  }
+  entity "student" as b2 {
+    * person_id <<PK, FK>>
+    --
+    * index_number
+    * enrollment_year
+  }
+  entity "lecturer" as b3 {
+    * person_id <<PK, FK>>
+    --
+    * academic_title
+    office
+  }
+  b1 ||--o| b2
+  b1 ||--o| b3
+}
+package "C. One table per concrete class" as C {
+  entity "student" as c2 {
+    * student_id <<PK>>
+    --
+    * first_name
+    * last_name
+    * email
+    * index_number
+    * enrollment_year
+  }
+  entity "lecturer" as c3 {
+    * lecturer_id <<PK>>
+    --
+    * first_name
+    * last_name
+    * email
+    * academic_title
+    office
+  }
+}
+A -[hidden]right- B
+B -[hidden]right- C
+@enduml

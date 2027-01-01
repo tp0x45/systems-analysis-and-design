@@ -1,0 +1,26 @@
+@startuml
+!include style.iuml
+hide footbox
+actor "Student" as st
+participant ":eIndeks" as sys
+st -> sys : startRegistration()
+sys --> st : availableOfferings
+loop for each course the student wants
+  st -> sys : chooseOffering(offeringId)
+  alt places available
+    sys --> st : registrationList, totalEcts
+  else offering is full
+    sys --> st : waitingListOffer
+    opt student accepts
+      st -> sys : joinWaitingList(offeringId)
+      sys --> st : positionOnList
+    end
+  end
+end
+st -> sys : confirmRegistration()
+alt total within 30 ECTS
+  sys --> st : confirmation
+else total above 30 ECTS
+  sys --> st : overloadOffer
+end
+@enduml

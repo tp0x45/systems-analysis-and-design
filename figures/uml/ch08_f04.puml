@@ -1,0 +1,34 @@
+@startuml
+!include style.iuml
+skinparam nodesep 35
+node "Student's phone" <<device>> as phone {
+  artifact "eIndeks mobile app" as a1
+}
+node "PC or laptop" <<device>> as pc {
+  artifact "Web browser" as a2
+}
+node "Load balancer" as lb
+node "Application server 1" <<container host>> as s1 {
+  artifact "eindeks-app.jar" as j1
+}
+node "Application server 2" <<container host>> as s2 {
+  artifact "eindeks-app.jar" as j2
+}
+node "Database server (primary)" as db1 {
+  database "eIndeks database" as d1
+}
+node "Database server (replica)" as db2 {
+  database "copy" as d2
+}
+node "Bank" <<external>> as bank
+node "LMS" <<external>> as lms
+phone -- lb : HTTPS
+pc -- lb : HTTPS
+lb -- s1 : HTTPS
+lb -- s2 : HTTPS
+s1 -- db1 : SQL over TLS
+s2 -- db1 : SQL over TLS
+db1 -- db2 : replication
+s1 -- bank : HTTPS
+s2 -- lms : HTTPS
+@enduml

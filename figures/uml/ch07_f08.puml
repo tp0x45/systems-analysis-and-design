@@ -1,0 +1,58 @@
+@startuml
+!include style.iuml
+class RegistrationManager {
+  + studentName : String
+  + courseList : List
+  + dbConnection : Connection
+  + ectsLabel : Label
+  --
+  + showCourses()
+  + checkPrerequisites()
+  + checkEctsLimit()
+  + saveToDatabase()
+  + sendEmail()
+  + printCertificate()
+  + calculateTuition()
+}
+class Student {
+  + indexNumber : String
+  + grades : List
+  --
+  + getIndexNumber()
+  + setIndexNumber()
+}
+class RegistrationScreen {
+  + sqlQuery : String
+  --
+  + runQuery()
+}
+class Course {
+  --
+  + refreshScreen()
+}
+RegistrationManager --> Student
+RegistrationManager --> RegistrationScreen
+RegistrationManager --> Course
+RegistrationScreen --> RegistrationManager
+Course --> RegistrationScreen
+note right of RegistrationManager
+  <b>1</b> one class does everything:
+  screen, rules, database, e-mail
+  <b>2</b> public attributes
+end note
+note bottom of Student
+  <b>3</b> data and get/set only:
+  the rules about students
+  live somewhere else
+end note
+note bottom of RegistrationScreen
+  <b>4</b> a screen that talks
+  to the database
+  <b>5</b> two classes that
+  depend on each other
+end note
+note bottom of Course
+  <b>6</b> a domain class that
+  knows about a screen
+end note
+@enduml

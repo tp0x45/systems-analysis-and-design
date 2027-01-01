@@ -1,0 +1,25 @@
+@startuml
+!include style.iuml
+|Student|
+start
+:Fill in the paper enrolment form;
+:Collect documents and photocopies;
+:Wait in the queue at the student office;
+|Student office|
+repeat
+  :Check the form and documents by hand;
+  backward :Send the student back for missing papers;
+repeat while (complete?) is (no) not (yes)
+:Type the data into the spreadsheet;
+:Write the amount on a payment slip;
+|Student|
+:Pay at the bank counter;
+:Bring the stamped slip back;
+|Finance office|
+:Check the slip against the bank statement;
+:Record the payment in the ledger;
+|Student office|
+:Stamp the index booklet;
+:File the paper form;
+stop
+@enduml

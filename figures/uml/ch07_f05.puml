@@ -1,0 +1,13 @@
+@startuml
+!include style.iuml
+left to right direction
+class RegistrationController <<controller>>
+class Student <<entity>>
+class Enrollment <<entity>>
+class CourseOffering <<entity>>
+class Course <<entity>>
+RegistrationController --> "1" Student : student
+Student "1" --> "0..*" Enrollment : enrollments
+Enrollment "0..*" --> "1" CourseOffering : offering
+CourseOffering "0..*" --> "1" Course : course
+@enduml

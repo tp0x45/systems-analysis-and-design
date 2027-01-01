@@ -1,0 +1,16 @@
+@startuml
+!include style.iuml
+hide footbox
+actor "Student" as st
+participant ":eIndeks" as sys
+st -> sys : startExamRegistration()
+sys --> st : openExamTerms
+st -> sys : chooseExamTerm(examTermId)
+alt no overdue invoice and attempts left
+  sys --> st : confirmation
+else overdue invoice
+  sys --> st : refusal, overdueInvoice
+else no attempts left
+  sys --> st : refusal, attemptsRule
+end
+@enduml

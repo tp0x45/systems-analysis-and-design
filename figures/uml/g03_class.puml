@@ -1,0 +1,33 @@
+@startuml
+!include style.iuml
+abstract class Person {
+  firstName : String
+  lastName : String
+}
+class Student {
+  indexNumber : String
+}
+class Course {
+  code : String
+  ects : Integer
+}
+class CourseOffering {
+  academicYear : String
+  capacity : Integer
+}
+class Enrollment {
+  enrolledOn : Date
+  status : EnrollmentStatus
+  finalGrade : Integer [0..1]
+}
+enum EnrollmentStatus {
+  ACTIVE
+  WITHDRAWN
+  PASSED
+}
+Person <|-- Student
+Course "1" -- "0..*" CourseOffering : is offered as >
+Student "0..*" -- "0..*" CourseOffering : registers for >
+(Student, CourseOffering) .. Enrollment
+Enrollment ..> EnrollmentStatus
+@enduml

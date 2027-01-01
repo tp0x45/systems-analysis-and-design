@@ -1,0 +1,23 @@
+@startuml
+!include style.iuml
+|Student|
+start
+:Submit the enrolment form;
+|Student office|
+:Check the documents;
+if (Complete?) then (no)
+  :Return the form
+  with a note;
+  stop
+else (yes)
+endif
+:Record the enrolment;
+fork
+  :Print the student card;
+fork again
+  :Send the invoice;
+end fork
+|Student|
+:Collect the card;
+stop
+@enduml

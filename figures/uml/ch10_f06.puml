@@ -1,0 +1,46 @@
+@startuml
+!include style.iuml
+entity "STUDENTS" as s {
+  name
+  index_no
+  program_name
+  faculty_name
+  course1
+  course2
+  course3
+  grades : text
+}
+entity "enrolment" as e {
+  * id <<PK>>
+  --
+  student_name
+  course_title
+  ects : float
+  amount_paid : float
+}
+entity "course" as c {
+  * id <<PK>>
+  --
+  title
+  lecturers : text
+}
+s }o--o{ c
+note right of s
+  <b>1</b> no primary key
+  <b>2</b> repeating columns: what
+  about a fourth course?
+  <b>3</b> a list in one column
+  <b>4</b> faculty depends on program,
+  not on the student
+end note
+note right of e
+  <b>5</b> names instead of foreign
+  keys: nothing links this row
+  to a student or a course
+  <b>6</b> money stored as float
+end note
+note bottom of c
+  <b>7</b> many-to-many drawn as a
+  line: no table can hold it
+end note
+@enduml

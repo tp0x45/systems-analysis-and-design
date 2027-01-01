@@ -1,0 +1,13 @@
+@startuml
+!include style.iuml
+left to right direction
+[*] --> Active : registration\nconfirmed
+state Active {
+  [*] --> Attending
+  Attending --> ExamEligible : attendance\nminimum reached
+}
+Active --> Withdrawn : withdraw\n[period open]
+Active --> Passed : grade recorded\n[6 or higher]
+Withdrawn --> [*]
+Passed --> [*]
+@enduml

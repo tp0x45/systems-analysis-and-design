@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these lecture notes, please cite them as below."
+type: book
+title: "Analysis and Design of Information Systems: From Business Need to Tested System"
+authors:
+  - family-names: "Popović"
+    given-names: "Tomo"
+version: "0.9.2"
+date-released: "2027-01-01"
+license: "CC-BY-NC-SA-4.0"
+url: "https://github.com/tp0x45/systems-analysis-and-design"
+keywords:
+  - systems analysis
+  - systems design
+  - UML
+  - requirements engineering
+  - V-model
+  - generative AI

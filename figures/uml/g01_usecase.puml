@@ -1,0 +1,17 @@
+@startuml
+!include style.iuml
+left to right direction
+actor "Student" as st
+actor "Bank" as bank <<system>>
+rectangle "eIndeks" {
+  usecase "Register for courses" as u3
+  usecase "Request an ECTS overload" as ovl
+  usecase "Pay a tuition instalment" as u15
+  usecase "Check payment status" as chk
+}
+st -- u3
+st -- u15
+u15 -- bank
+u3 <.. ovl : <<extend>>
+u15 ..> chk : <<include>>
+@enduml

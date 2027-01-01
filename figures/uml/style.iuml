@@ -1,0 +1,135 @@
+skinparam shadowing false
+skinparam defaultFontName Inter
+skinparam defaultFontSize 12
+skinparam defaultFontColor #1F2937
+skinparam classAttributeIconSize 0
+skinparam roundCorner 6
+skinparam padding 2
+skinparam nodesep 55
+skinparam ranksep 55
+skinparam ArrowColor #1F2937
+skinparam ArrowFontSize 11
+skinparam ArrowThickness 1
+skinparam class {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+  BorderThickness 1.2
+  FontStyle bold
+  AttributeFontSize 11
+}
+skinparam object {
+  BackgroundColor #FFFFFF
+  BorderColor #2D874E
+  BorderThickness 1.2
+  AttributeFontSize 11
+}
+skinparam note {
+  BackgroundColor #FFF6EC
+  BorderColor #EB771F
+  FontSize 10
+}
+hide circle
+hide empty methods
+skinparam activity {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+  BorderThickness 1.2
+  DiamondBackgroundColor #FFFFFF
+  DiamondBorderColor #2D874E
+  StartColor #1F2937
+  EndColor #1F2937
+  BarColor #1F2937
+  FontSize 11
+}
+skinparam swimlane {
+  BorderColor #5E6B77
+  BorderThickness 1
+  TitleFontSize 12
+  TitleFontStyle bold
+  TitleBackgroundColor #E6F2E8
+}
+skinparam rectangle {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+  BorderThickness 1.2
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam usecase {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+  BorderThickness 1.2
+}
+skinparam package {
+  BorderColor #5E6B77
+  FontSize 11
+}
+skinparam sequence {
+  ParticipantBackgroundColor #F7FAF8
+  ParticipantBorderColor #2D874E
+  ParticipantBorderThickness 1.2
+  ParticipantFontStyle bold
+  ActorBorderColor #1F2937
+  ActorBackgroundColor #FFFFFF
+  LifeLineBorderColor #5E6B77
+  LifeLineBackgroundColor #E6F2E8
+  ArrowColor #1F2937
+  GroupBorderColor #5E6B77
+  GroupBackgroundColor #E6F2E8
+  GroupHeaderFontStyle bold
+  GroupFontSize 11
+  GroupBodyBackgroundColor #FFFFFF
+  MessageAlign left
+}
+skinparam state {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+  BorderThickness 1.2
+  FontStyle bold
+  StartColor #1F2937
+  EndColor #1F2937
+  AttributeFontSize 11
+}
+skinparam component {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+  BorderThickness 1.2
+  FontStyle bold
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #1F2937
+}
+skinparam node {
+  BackgroundColor #FFFFFF
+  BorderColor #5E6B77
+  FontStyle bold
+}
+skinparam database {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+}
+skinparam artifact {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+}
+skinparam frame {
+  BorderColor #5E6B77
+}
+skinparam entity {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+  BorderThickness 1.2
+  FontStyle bold
+  AttributeFontSize 11
+}
+skinparam boundary {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+}
+skinparam control {
+  BackgroundColor #F7FAF8
+  BorderColor #2D874E
+}

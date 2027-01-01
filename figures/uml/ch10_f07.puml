@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+hide footbox
+participant "Ana's request" as a
+participant "Marko's request" as m
+participant ":Database" as db
+note over db : course_offering 17:\ncapacity 30, enrolled 29
+a -> db : read enrolled count
+db --> a : 29
+m -> db : read enrolled count
+db --> m : 29
+a -> db : insert enrolment, set count 30
+m -> db : insert enrolment, set count 30
+note over db #FFF6EC : 31 enrolments, count says 30:\nboth saw a free place
+== with a transaction and a guarded update ==
+a -> db : update ... set enrolled = enrolled + 1\nwhere offering_id = 17 and enrolled < capacity
+db --> a : 1 row changed
+m -> db : the same update
+db --> m : 0 rows changed
+note over m : Marko is offered\nthe waiting list (flow 6a)
+@enduml

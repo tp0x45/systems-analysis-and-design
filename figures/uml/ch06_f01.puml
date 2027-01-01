@@ -1,0 +1,14 @@
+@startuml
+!include style.iuml
+hide footbox
+actor "Student" as st
+participant ":eIndeks" as sys
+participant ":Bank" as bank <<system>>
+st -> sys : payInstalment(invoiceNumber)
+note left: <b>input message</b>:\nname(parameters),\nsolid arrow
+sys -> bank : requestPayment(amount, reference)
+bank --> sys : paymentConfirmation
+note right: <b>return</b>: dashed arrow,\nnamed by the data\nthat comes back
+sys --> st : receipt
+note over sys : the system is <b>one object</b>;\nits inside is not shown
+@enduml

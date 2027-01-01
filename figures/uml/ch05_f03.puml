@@ -1,0 +1,18 @@
+@startuml
+!include style.iuml
+class Student {
+  indexNumber : String
+}
+class CourseOffering {
+  academicYear : String
+  semester : Semester
+  capacity : Integer
+}
+class Enrollment {
+  enrolledOn : Date
+  status : EnrollmentStatus
+  finalGrade : Integer [0..1]
+}
+Student "0..*" - "0..*" CourseOffering : registers for >
+(Student, CourseOffering) .. Enrollment
+@enduml

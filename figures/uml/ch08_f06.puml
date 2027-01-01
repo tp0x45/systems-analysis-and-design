@@ -1,0 +1,38 @@
+@startuml
+!include style.iuml
+left to right direction
+node "Internet" as net
+node "Nikola's PC under the desk" as pc {
+  artifact "web pages + rules + reports" as all
+  database "students.db" as d
+}
+node "Student's browser" as br
+node "Lecturer's laptop" as ll {
+  artifact "Excel with grades" as xl
+}
+br -- pc : HTTP
+br -- d : SQL
+net -- d : port 5432 open
+ll -- d : direct edit
+note right of pc
+  <b>1</b> one machine for everything:
+  if it stops, all stops
+  <b>2</b> a node named after
+  a person and a place
+end note
+note bottom of br
+  <b>3</b> HTTP: passwords and
+  grades travel unencrypted
+  <b>4</b> the browser talks
+  to the database
+end note
+note bottom of net
+  <b>5</b> the database is
+  reachable from the internet
+end note
+note bottom of ll
+  <b>6</b> grades changed outside
+  the application: no rules,
+  no record of who and when
+end note
+@enduml

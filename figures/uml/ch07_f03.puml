@@ -1,0 +1,52 @@
+@startuml
+!include style.iuml
+hide members
+hide circle
+skinparam class {
+  FontStyle normal
+  FontSize 11
+}
+skinparam package {
+  FontStyle bold
+  BackgroundColor #FFFFFF
+}
+package "view" as V #F7FAF8 {
+  package "view.web" as W {
+    class RegistrationPage
+    class ExamPage
+  }
+  package "view.mobile" as M {
+    class AttendanceScreen
+  }
+}
+package "domain" as D #F7FAF8 {
+  package "domain.registration" as R {
+    class RegistrationController
+    class Enrollment
+    class CourseOffering
+  }
+  package "domain.exams" as E {
+    class ExamController
+    class ExamRegistration
+  }
+  package "domain.finance" as F {
+    class Invoice
+    class Payment
+  }
+  package "domain.people" as P {
+    class Student
+    class Lecturer
+  }
+}
+package "dataaccess" as DA #F7FAF8 {
+  class EnrollmentRepository
+  class StudentRepository
+}
+W ..> R
+W ..> E
+M ..> R
+E ..> R
+E ..> F
+R ..> P
+D ..> DA
+@enduml

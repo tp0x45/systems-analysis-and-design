@@ -1,0 +1,16 @@
+@startuml
+!include style.iuml
+package "view" {
+  class RegistrationPage
+}
+package "domain" {
+  class RegistrationController
+  class Student
+  class CourseOffering
+}
+package "data access" as data {
+  interface OfferingRepository
+}
+view ..> domain
+domain ..> data
+@enduml

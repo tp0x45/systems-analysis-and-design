@@ -1,0 +1,26 @@
+@startuml
+!include style.iuml
+class PaymentController <<controller>> {
+  + payInstalment(invoiceNumber : String) : Receipt
+}
+interface PaymentGateway {
+  + requestPayment(amount, reference) : PaymentResult
+}
+class FirstBankAdapter <<boundary>> {
+  + requestPayment(amount, reference) : PaymentResult
+}
+class FirstBankApi <<external>> {
+  + initTxn(amt, cur, ref, cb) : String
+}
+PaymentController ..> PaymentGateway : uses
+PaymentGateway <|.. FirstBankAdapter
+FirstBankAdapter ..> FirstBankApi : translates to
+note right of PaymentGateway
+  the interface eIndeks wants:
+  in the words of the domain
+end note
+note right of FirstBankApi
+  the interface the bank offers:
+  changes when the bank changes
+end note
+@enduml

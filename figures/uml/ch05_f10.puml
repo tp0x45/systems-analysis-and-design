@@ -1,0 +1,48 @@
+@startuml
+!include style.iuml
+class Student {
+  indexNumber : String
+  name : String
+  programName : String
+  grades : List
+}
+class Course {
+  code : String
+  title : String
+  lecturerName : String
+}
+class Registration {
+  date : Date
+}
+class Database {
+  save()
+  load()
+}
+class Grade {
+  value : Integer
+}
+Student "1" -- "1" Course : takes >
+Student -- Registration
+Course -- Grade
+Student ..> Database
+note right of Student::programName
+  <b>1</b> attribute that is really
+  a link to another class
+end note
+note right of Student::grades
+  <b>2</b> a list hidden
+  in an attribute
+end note
+note bottom of Database
+  <b>3</b> a software class,
+  not a business concept
+end note
+note right of Registration
+  <b>4</b> associations with
+  no multiplicity
+end note
+note left of Course
+  <b>5</b> one-to-one: a student
+  takes only one course?
+end note
+@enduml

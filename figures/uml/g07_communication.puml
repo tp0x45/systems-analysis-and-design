@@ -1,0 +1,15 @@
+@startuml
+!include style.iuml
+skinparam rectangle {
+  FontStyle bold
+}
+rectangle ":RegistrationPage" as p
+rectangle ":RegistrationController" as c
+rectangle ":OfferingRepository" as r
+rectangle "s : Student" as s
+rectangle "o : CourseOffering" as o
+p -right-> c : 1: chooseOffering(id)
+c -up-> r : 2: findById(id)
+c -down-> s : 3: mayTake(o)
+c -right-> o : 4: hasFreePlaces()
+@enduml

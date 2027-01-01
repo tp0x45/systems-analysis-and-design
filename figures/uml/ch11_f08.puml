@@ -1,0 +1,28 @@
+@startuml
+!include style.iuml
+hide footbox
+participant ":ExamPage" as p <<boundary>>
+participant ":ExamRegistration\nController" as c <<controller>>
+participant "term :\nExamTerm" as t <<entity>>
+participant "student :\nStudent" as s <<entity>>
+participant ":ExamRegistration\nRepository" as r <<data access>>
+p -> c : chooseExamTerm(examTermId)
+activate c
+c -> t : isOpenForRegistration(today)
+t --> c : true
+c -> s : hasOverdueInvoice()
+s --> c : overdue
+c -> s : attemptsLeft(course)
+s --> c : attempts
+alt not overdue and attempts > 0
+  create participant "reg :\nExamRegistration" as g <<entity>>
+  c -> g : create(student, term)
+  c -> r : save(reg)
+  c --> p : confirmation
+else overdue
+  c --> p : refusal(OVERDUE_INVOICE, invoice)
+else no attempts left
+  c --> p : refusal(NO_ATTEMPTS_LEFT)
+end
+deactivate c
+@enduml

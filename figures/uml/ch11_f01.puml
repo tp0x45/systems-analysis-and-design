@@ -1,0 +1,22 @@
+@startuml
+!include style.iuml
+hide footbox
+participant ":RegistrationController" as c
+participant "offering : CourseOffering" as o
+participant "e : Enrollment" as e
+c -> o : hasFreePlaces()
+activate o
+o -> o : countActive()
+note right: <b>self-message</b>: an object\ncalls its own method
+o --> c : true
+deactivate o
+note left: <b>return</b>: dashed,\nwith the value
+c -> e ** : create(student, offering)
+note right: <b>creation</b>: the lifeline\nstarts where the object\nis created
+c -> e : isActive()
+activate e
+note left: <b>message</b> = a call of a\nmethod of the receiver
+e --> c : true
+deactivate e
+note over c : <b>lifeline</b> of an object,\nnamed <i>name : Class</i>;\nthe bar is an <b>activation</b>
+@enduml

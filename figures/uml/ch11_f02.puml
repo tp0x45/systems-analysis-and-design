@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+hide footbox
+participant ":RegistrationPage" as p <<boundary>>
+participant ":Registration\nController" as c <<controller>>
+participant ":Offering\nRepository" as r <<data access>>
+participant "student :\nStudent" as s <<entity>>
+participant "offering :\nCourseOffering" as o <<entity>>
+p -> c : chooseOffering(offeringId)
+activate c
+c -> r : findById(offeringId)
+r --> c : offering
+c -> s : mayTake(offering)
+activate s
+s -> o : getCourse()
+o --> s : course
+s -> s : hasPassed(prerequisites)
+s --> c : true
+deactivate s
+c -> o : hasFreePlaces()
+o --> c : freePlaces
+alt freePlaces
+  c -> c : add offering to chosen
+  c --> p : summary(chosen, totalEcts)
+else offering is full
+  c --> p : full(waitingListPosition)
+end
+deactivate c
+@enduml

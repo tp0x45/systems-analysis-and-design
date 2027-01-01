@@ -1,0 +1,14 @@
+@startuml
+!include style.iuml
+[*] --> Registered : register [no overdue invoice\nand attempts left] / send confirmation
+Registered --> Cancelled : cancel [exam more than\n2 days away]
+Registered --> NotAttended : results published\n[no points recorded]
+Registered --> Graded : points recorded
+Graded --> Graded : points corrected
+Graded --> Published : results published\n/ notify student
+Published --> Graded : correction approved\nby vice-dean
+Published --> Final : after 5 days\n[no objection]
+Cancelled --> [*]
+NotAttended --> [*]
+Final --> [*]
+@enduml

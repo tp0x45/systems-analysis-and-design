@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+|Student|
+start
+:Ask to register for courses;
+|eIndeks|
+:Show the courses the student may take;
+|Student|
+repeat
+  :Choose a course;
+  |eIndeks|
+  if (free places?) then (yes)
+    :Add the course and show the ECTS total;
+  else (no)
+    :Offer the waiting list;
+  endif
+  |Student|
+repeat while (more courses?) is (yes) not (no)
+:Confirm the registration;
+|eIndeks|
+if (total within 30 ECTS?) then (yes)
+  :Record the enrolments;
+  :Send a confirmation;
+else (no)
+  :Offer to request an overload approval;
+endif
+|Student|
+stop
+@enduml

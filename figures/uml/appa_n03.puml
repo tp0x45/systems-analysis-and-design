@@ -1,0 +1,15 @@
+@startuml
+!include style.iuml
+state Invoice {
+  state "Payment" as Pay {
+    [*] -right-> Unpaid
+    Unpaid -right-> Paid : payment matched\n[full amount]
+  }
+  --
+  state "Dispute" as Dis {
+    [*] -right-> Undisputed
+    Undisputed -right-> Disputed : objection filed
+    Disputed -left-> Undisputed : objection resolved
+  }
+}
+@enduml

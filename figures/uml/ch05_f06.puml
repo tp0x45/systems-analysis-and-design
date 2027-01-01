@@ -1,0 +1,28 @@
+@startuml
+!include style.iuml
+left to right direction
+class Faculty {
+  name : String
+  code : String
+}
+class StudyProgram {
+  name : String
+  level : StudyLevel
+}
+class Course {
+  code : String
+  title : String
+}
+Faculty "1" *-- "1..*" StudyProgram
+StudyProgram "1..*" o-- "1..*" Course
+note bottom of Faculty
+  <b>Composition</b> (filled diamond):
+  a program cannot exist
+  without its faculty
+end note
+note bottom of Course
+  <b>Aggregation</b> (hollow diamond):
+  a course can belong to several
+  programs and outlive any of them
+end note
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+!include style.iuml
+class Course {
+  code : String
+  title : String
+  ects : Integer
+  kind : CourseKind
+  --
+  ~ no operations in a domain model ~
+}
+note right of Course::code
+  <b>Attributes</b>: what the business
+  needs to know about every course
+end note
+note top of Course
+  <b>Class name</b>: singular noun,
+  capitalized, in the language of the business
+end note
+note right of Course::no
+  <b>Operations</b> compartment: left empty
+  during analysis, filled in design (Chapter 7)
+end note
+@enduml

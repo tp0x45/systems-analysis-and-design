@@ -1,0 +1,42 @@
+@startuml
+!include style.iuml
+skinparam nodesep 50
+entity "course" as c {
+  * course_id <<PK>>
+  --
+  * code <<unique>>
+  * title
+  * ects
+}
+entity "course_prerequisite" as cp {
+  * course_id <<PK, FK>>
+  * required_course_id <<PK, FK>>
+}
+entity "course_offering" as o {
+  * offering_id <<PK>>
+  --
+  * course_id <<FK>>
+  * academic_year
+  * semester
+  * capacity
+}
+entity "student" as s {
+  * person_id <<PK>>
+  --
+  * index_number <<unique>>
+}
+entity "enrollment" as e {
+  * enrollment_id <<PK>>
+  --
+  * student_id <<FK>>
+  * offering_id <<FK>>
+  * enrolled_on
+  * status
+  final_grade
+}
+c ||--o{ cp : "is the course"
+c ||--o{ cp : "is required"
+c ||--o{ o
+o ||--o{ e
+s ||--o{ e
+@enduml

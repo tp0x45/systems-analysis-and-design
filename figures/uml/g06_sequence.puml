@@ -1,0 +1,25 @@
+@startuml
+!include style.iuml
+hide footbox
+actor "Student" as st
+boundary ":RegistrationPage" as p
+control ":RegistrationController" as c
+entity "s : Student" as s
+entity "o : CourseOffering" as o
+st -> p : confirm
+activate p
+p -> c : confirmRegistration()
+activate c
+c -> s : totalEcts(semester)
+c -> o : hasFreePlaces()
+alt within the limit and a place is free
+  create entity "e : Enrollment" as e
+  c -> e : <<create>>(s, o)
+  c --> p : confirmation
+else refused
+  c --> p : reason
+end
+deactivate c
+p --> st : show the result
+deactivate p
+@enduml

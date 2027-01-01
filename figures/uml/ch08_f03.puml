@@ -1,0 +1,29 @@
+@startuml
+!include style.iuml
+left to right direction
+skinparam nodesep 30
+component "Web client" as web
+component "Mobile app" as mob
+component "eIndeks application" as app {
+  component "Registration" as reg
+  component "Exams" as ex
+  component "Finance" as fin
+  component "Attendance" as att
+}
+interface "REST API" as api
+database "eIndeks\ndatabase" as db
+component "Bank payment\ngateway" as bank <<external>>
+component "LMS" as lms <<external>>
+component "National education\nregistry" as nreg <<external>>
+component "University\nsign-on" as sso <<external>>
+component "E-mail service" as mail <<external>>
+web --( api
+mob --( api
+api - app
+app --> db : SQL
+fin --> bank : payments API
+reg --> lms : course sync API
+app --> nreg : data export
+app --> sso : authentication
+app --> mail : SMTP
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+!include style.iuml
+state "Registering" as A
+state "Registered" as B
+state "Check payment" as C
+state "Graded" as D
+state "Lost" as E
+A --> B
+B --> C : register
+C --> D : points recorded
+B --> D : points recorded [points > 0]
+B --> D : points recorded [points < 50]
+note left of A
+  <b>1</b> no initial state: where
+  does the object start?
+  <b>2</b> an activity, not a state
+end note
+note right of B
+  <b>3</b> a transition with
+  no event: what causes it?
+end note
+note right of C
+  <b>4</b> an action of the system,
+  not a state of the object
+end note
+note left of D
+  <b>5</b> overlapping guards: with
+  30 points, both are true
+end note
+note right of E
+  <b>6</b> a state that nothing
+  leads to
+end note
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+!include style.iuml
+component "Web client" as web
+component "Mobile app" as app
+component "eIndeks application" as srv
+database "Database" as db
+component "Bank gateway" as bank <<external>>
+() "REST API" as api
+api - srv
+web --( api
+app --( api
+srv --> db
+srv --> bank : payments
+@enduml

@@ -1,0 +1,19 @@
+@startuml
+!include style.iuml
+|Student|
+start
+:Choose courses;
+|eIndeks|
+if (within ECTS limit?) then (yes)
+  fork
+    :Save registration;
+  fork again
+    :Send confirmation e-mail;
+  end fork
+else (no)
+  :Show the limit and the total;
+endif
+|Student|
+:Read the result;
+stop
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!include style.iuml
+left to right direction
+package "Analysis: domain class" as A {
+  class "Enrollment" as E1 {
+    enrolledOn : Date
+    status : EnrollmentStatus
+    finalGrade : Integer [0..1]
+  }
+}
+package "Design: design class" as B {
+  class "Enrollment" as E2 <<entity>> {
+    - student : Student
+    - offering : CourseOffering
+    - enrolledOn : LocalDate
+    - status : EnrollmentStatus
+    - finalGrade : Integer [0..1]
+    --
+    + Enrollment(student : Student, offering : CourseOffering, status : EnrollmentStatus)
+    + withdraw() : void
+    + approveOverload() : void
+    + recordFinalGrade(grade : int) : void
+    + isActive() : boolean
+    + getEcts() : int
+  }
+}
+E1 -[hidden]-> E2
+@enduml

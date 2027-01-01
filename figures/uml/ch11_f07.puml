@@ -1,0 +1,21 @@
+@startuml
+!include style.iuml
+hide footbox
+participant ":RegistrationPage" as p <<boundary>>
+participant ":Registration\nController" as c <<controller>>
+participant "offering :\nCourseOffering" as o <<entity>>
+participant ":Database" as db
+p -> db : SELECT capacity FROM course_offering
+note right: <b>1</b> the page skips\ntwo layers
+p -> c : confirmRegistration()
+c -> c : if (ects > 30) reject
+note right: <b>2</b> the controller decides\na rule that belongs\nto the domain
+c -> o : setEnrolledCount(count + 1)
+note right: <b>3</b> a setter instead of\nasking the object to act
+o -> p : refreshTotal()
+note left: <b>4</b> an entity calls\na page: upwards
+c -> "e : Enrollment" as e : isActive()
+note right: <b>5</b> a message to an object\nthat nobody created
+c -> p : confirmation
+note left: <b>6</b> a return drawn\nas a call
+@enduml
